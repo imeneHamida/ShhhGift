@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "ShhhGift",
+  "version": "1.0.0",
+  "description": "You need a gift idea? your friend already told you what they want… you just missed it 😄 This extension reads between the lines, catches those subtle hints, and turns them into perfect gift ideas, powered by AI and wrapped in a fun, friendly UI.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://web.whatsapp.com/*",
+    "https://api.anthropic.com/*",
+    "https://models.inference.ai.azure.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_icon": {
+      "128": "icons/icon128.png"
+    },
+    "default_title": "ShhhGift! Find gift ideas from this chat"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "sidebar.css"
+      ]
+    }
+  ],
+  "icons": {
+    "128": "icons/icon128.png"
+  }
+}
